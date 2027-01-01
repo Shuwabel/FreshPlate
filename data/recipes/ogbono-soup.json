@@ -6,7 +6,7 @@
   "region": "West Africa",
   "course": "soup",
   "tags": ["comfort", "swallow", "draw soup", "festive", "protein-rich"],
-  "diet": {"vegetarian": false, "vegan": false, "glutenFree": true, "containsNuts": false},
+  "diet": {"vegetarian": false, "vegan": false, "glutenFree": false, "containsNuts": false},
   "spice": 2,
   "summary": "A silky, slippery draw soup made from ground wild mango seeds, palm oil, crayfish and meat.",
   "story": "Ogbono soup is made from the ground seeds of the wild African mango, which gives it a distinctive slippery, drawing texture. It is a common family and party dish across southern Nigeria, usually eaten with a swallow like eba, fufu or pounded yam. Cooks often add okra or leaves to vary it.",

@@ -6,7 +6,7 @@
   "region": "West Africa",
   "course": "main",
   "tags": ["chicken", "citrus", "weeknight", "tangy", "family"],
-  "diet": {"vegetarian": false, "vegan": false, "glutenFree": true, "containsNuts": false},
+  "diet": {"vegetarian": false, "vegan": false, "glutenFree": false, "containsNuts": false},
   "spice": 2,
   "summary": "Chicken marinated in lemon, mustard and a mountain of onions, grilled then simmered into a sharp, sweet sauce.",
   "story": "Yassa comes from the Casamance region in southern Senegal and is now eaten across the country and in neighbouring Gambia. It is a popular dish for family meals and gatherings, served over white rice.",

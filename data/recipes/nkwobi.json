@@ -5,13 +5,12 @@
     "party",
     "spicy",
     "Igbo",
-    "bar food",
-    "gluten-free"
+    "bar food"
   ],
   "diet": {
     "vegetarian": false,
     "vegan": false,
-    "glutenFree": true,
+    "glutenFree": false,
     "containsNuts": false
   },
   "spice": 2,

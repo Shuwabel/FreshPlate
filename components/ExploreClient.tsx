@@ -37,7 +37,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        'min-h-10 whitespace-nowrap rounded-full border px-4 text-sm font-semibold transition-colors',
+        'min-h-11 whitespace-nowrap rounded-full border px-4 text-sm font-semibold transition-colors',
         active ? 'border-gold bg-gold text-night' : 'border-border bg-card text-foreground hover:border-foreground/50',
       )}
     >
@@ -138,7 +138,7 @@ export default function ExploreClient({ recipes }: { recipes: RecipeSummary[] })
         </label>
       </div>
 
-      <div className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-2" role="group" aria-label="Country">
+      <div className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-2 md:flex-wrap md:overflow-visible" role="group" aria-label="Country">
         <Chip active={!country} onClick={() => set({ country: null })}>All countries</Chip>
         {countries.map(([c, n]) => (
           <Chip key={c} active={country === c} onClick={() => set({ country: country === c ? null : c })}>
@@ -146,7 +146,7 @@ export default function ExploreClient({ recipes }: { recipes: RecipeSummary[] })
           </Chip>
         ))}
       </div>
-      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2" role="group" aria-label="Type of dish">
+      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 md:flex-wrap md:overflow-visible" role="group" aria-label="Type of dish">
         <Chip active={!course} onClick={() => set({ course: null })}>Everything</Chip>
         {COURSES.map((c) => (
           <Chip key={c.id} active={course === c.id} onClick={() => set({ course: course === c.id ? null : c.id })}>
@@ -154,7 +154,7 @@ export default function ExploreClient({ recipes }: { recipes: RecipeSummary[] })
           </Chip>
         ))}
       </div>
-      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2" role="group" aria-label="Diet, time and spice">
+      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 md:flex-wrap md:overflow-visible" role="group" aria-label="Diet, time and spice">
         {DIETS.map((d) => (
           <Chip key={d.id} active={diet === d.id} onClick={() => set({ diet: diet === d.id ? null : d.id })}>
             {d.label}
@@ -175,7 +175,7 @@ export default function ExploreClient({ recipes }: { recipes: RecipeSummary[] })
         {active > 0 && (
           <button
             type="button"
-            className="inline-flex min-h-10 items-center gap-1 rounded px-2 text-sm font-semibold underline underline-offset-4"
+            className="inline-flex min-h-11 items-center gap-1 rounded px-2 text-sm font-semibold underline underline-offset-4"
             onClick={() => router.replace(pathname, { scroll: false })}
           >
             <X className="h-4 w-4" aria-hidden="true" /> Clear filters

@@ -6,12 +6,11 @@
     "street food",
     "grilled",
     "smoky",
-    "vegan",
     "snack"
   ],
   "diet": {
-    "vegetarian": true,
-    "vegan": true,
+    "vegetarian": false,
+    "vegan": false,
     "glutenFree": true,
     "containsNuts": false
   },

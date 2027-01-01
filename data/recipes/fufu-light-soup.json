@@ -6,7 +6,7 @@
   "region": "West Africa",
   "course": "soup",
   "tags": ["soup", "spicy", "comfort", "festive", "chicken"],
-  "diet": {"vegetarian": false, "vegan": false, "glutenFree": true, "containsNuts": false},
+  "diet": {"vegetarian": false, "vegan": false, "glutenFree": false, "containsNuts": false},
   "spice": 3,
   "summary": "A thin, fiery tomato and ginger broth with chicken, served with stretchy cassava and plantain fufu.",
   "story": "Light soup, or nkwan, is a thin, peppery Ghanaian broth eaten with fufu pounded from cassava and plantain. It is a classic Sunday and celebration meal, and also comforting when someone has a cold.",

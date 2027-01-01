@@ -40,7 +40,7 @@ export default function SiteHeader() {
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'rounded px-3 py-2 text-sm font-semibold transition-colors',
+                  'inline-flex min-h-11 items-center rounded px-3 text-sm font-semibold transition-colors',
                   active ? 'bg-gold text-night' : 'text-chalk/85 hover:bg-white/10 hover:text-chalk',
                 )}
               >

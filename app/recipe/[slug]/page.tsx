@@ -7,6 +7,7 @@ import FavouriteButton from '@/components/FavouriteButton'
 import PrintButton from '@/components/PrintButton'
 import RecipeBody from '@/components/RecipeBody'
 import RecipeCard, { SpiceMark } from '@/components/RecipeCard'
+import { CookLink, ServingsProvider } from '@/components/Servings'
 import YoutubeFacade from '@/components/YoutubeFacade'
 import { Button } from '@/components/ui/button'
 import { getRecipe, getSlugs, getSummaries } from '@/lib/library'
@@ -18,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const r = getRecipe(slug)
-  if (!r) return {}
+  if (!r) return { title: 'Page not found' }
   return {
     title: `${r.name}: how to cook it`,
     description: r.summary,
@@ -60,16 +61,17 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
   }
 
   return (
+    <ServingsProvider initial={recipe.servings}>
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
 
       {/* The poster: this dish is tonight's feature. */}
       <header className="night-ground">
         <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 md:grid-cols-[1.05fr_1fr] md:items-center md:gap-10 md:py-12">
-          <div className="vignette relative aspect-[4/3] overflow-hidden bg-night-2 md:order-2">
+          <div className="vignette relative aspect-video overflow-hidden bg-night-2 md:order-2 md:aspect-[4/3]">
             <Image src={recipe.image.file} alt={recipe.image.alt} fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           </div>
-          <div className="md:order-1">
+          <div className="flex flex-col md:order-1">
             <p className="billing text-gold">
               <Link href={`/explore?country=${encodeURIComponent(recipe.country)}`} className="underline underline-offset-4">
                 {recipe.country}
@@ -78,11 +80,11 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
             </p>
             <h1 className="poster-title mt-3 text-5xl md:text-7xl">{recipe.name}</h1>
             {recipe.localName && <p className="mt-3 text-lg italic text-chalk/85">{recipe.localName}</p>}
-            <p className="mt-4 max-w-prose text-lg text-chalk/90">{recipe.summary}</p>
+            <p className="order-1 mt-4 max-w-prose text-lg text-chalk/90 md:order-none">{recipe.summary}</p>
 
-            <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-y border-white/20 py-4 sm:grid-cols-4">
+            <dl className="order-1 mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-y border-white/20 py-4 sm:grid-cols-4 md:order-none">
               <div>
-                <dt className="billing text-gold">Runtime</dt>
+                <dt className="billing text-gold">Time</dt>
                 <dd className="mt-0.5 flex items-center gap-1 font-bold tnum"><Clock className="h-4 w-4" aria-hidden="true" />{minutes(total)}</dd>
               </div>
               <div>
@@ -101,12 +103,12 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
 
             <div className="no-print mt-5 flex flex-wrap gap-3">
               <Button asChild size="lg" className="bg-gold text-night hover:bg-gold-deep">
-                <Link href={`/recipe/${recipe.slug}/cook`}>Start cooking</Link>
+                <CookLink slug={recipe.slug}>Start cooking</CookLink>
               </Button>
-              <FavouriteButton slug={recipe.slug} name={recipe.name} label className="h-12 border border-white/30" />
+              <FavouriteButton slug={recipe.slug} name={recipe.name} label className="border border-white/30" />
               <PrintButton />
             </div>
-            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tags">
+            <ul className="order-1 mt-4 flex flex-wrap gap-2 md:order-none" aria-label="Tags">
               {recipe.tags.map((t) => (
                 <li key={t} className="rounded-full border border-white/25 px-3 py-1 text-xs font-semibold capitalize text-chalk/90">{t}</li>
               ))}
@@ -206,5 +208,6 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
         </p>
       </div>
     </article>
+    </ServingsProvider>
   )
 }

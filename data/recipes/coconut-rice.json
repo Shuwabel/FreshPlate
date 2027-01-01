@@ -5,13 +5,12 @@
     "festive",
     "party",
     "fragrant",
-    "one-pot",
-    "gluten-free"
+    "one-pot"
   ],
   "diet": {
     "vegetarian": false,
     "vegan": false,
-    "glutenFree": true,
+    "glutenFree": false,
     "containsNuts": false
   },
   "spice": 2,

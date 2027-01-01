@@ -6,7 +6,7 @@
   "region": "West Africa",
   "course": "soup",
   "tags": ["festive", "swallow", "rich", "regional", "comfort"],
-  "diet": {"vegetarian": false, "vegan": false, "glutenFree": true, "containsNuts": false},
+  "diet": {"vegetarian": false, "vegan": false, "glutenFree": false, "containsNuts": false},
   "spice": 2,
   "summary": "A fragrant soup built on fresh palm fruit extract, spiced with banga herbs and cooked with fish and meat.",
   "story": "Banga is made from the juice of boiled palm fruit and is cooked by the Urhobo, Itsekiri and Igbo people, among others, where it is also called ofe akwu. The spice mix often includes oburunbebe stick and banga spice. It is usually served with starch, a swallow or rice.",

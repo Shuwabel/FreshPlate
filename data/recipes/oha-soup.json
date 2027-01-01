@@ -6,7 +6,7 @@
   "region": "West Africa",
   "course": "soup",
   "tags": ["festive", "swallow", "regional", "comfort", "protein-rich"],
-  "diet": {"vegetarian": false, "vegan": false, "glutenFree": true, "containsNuts": false},
+  "diet": {"vegetarian": false, "vegan": false, "glutenFree": false, "containsNuts": false},
   "spice": 2,
   "summary": "An Igbo soup of tender oha leaves in a cocoyam-thickened palm oil base with meat, stockfish and ogiri.",
   "story": "Oha soup is a traditional Igbo dish made with the leaves of the oha tree, and is often served at ceremonies and important meals. It is thickened with cocoyam or sometimes ofor, and eaten with swallows like pounded yam or fufu. The leaves are added at the end to keep their fragrance.",

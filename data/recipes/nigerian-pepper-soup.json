@@ -5,7 +5,7 @@
   "region": "West Africa",
   "course": "soup",
   "tags": ["spicy", "comfort", "light", "party", "quick"],
-  "diet": {"vegetarian": false, "vegan": false, "glutenFree": true, "containsNuts": false},
+  "diet": {"vegetarian": false, "vegan": false, "glutenFree": false, "containsNuts": false},
   "spice": 3,
   "summary": "A thin, fiery broth scented with calabash nutmeg and uda, cooked with goat meat, chicken or catfish.",
   "story": "Pepper soup is a light, intensely spiced broth enjoyed across Nigeria, often served at gatherings, in bars and as a comforting dish when someone has a cold. It is made with goat, chicken, fish or offal, and spice mixes vary by region. It is usually eaten as a soup by itself, sometimes with boiled yam.",

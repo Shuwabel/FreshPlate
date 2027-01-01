@@ -6,7 +6,7 @@
   "region": "West Africa",
   "course": "soup",
   "tags": ["festive", "swallow", "regional", "comfort", "protein-rich"],
-  "diet": {"vegetarian": false, "vegan": false, "glutenFree": true, "containsNuts": false},
+  "diet": {"vegetarian": false, "vegan": false, "glutenFree": false, "containsNuts": false},
   "spice": 2,
   "summary": "An Igbo soup of washed bitterleaf thickened with cocoyam, scented with palm oil, crayfish and ogiri.",
   "story": "Ofe onugbu is a well-loved Igbo soup, traditionally thickened with pounded cocoyam and made with washed bitterleaf. It is often cooked for family gatherings and special visits and is eaten with swallows like fufu or pounded yam. The leaves are washed to reduce their bitterness, but a pleasant edge should remain.",

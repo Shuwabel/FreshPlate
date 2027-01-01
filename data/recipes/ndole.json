@@ -6,7 +6,7 @@
   "region": "Central Africa",
   "course": "main",
   "tags": ["festive", "national dish", "bitter greens", "peanut", "party"],
-  "diet": {"vegetarian": false, "vegan": false, "glutenFree": true, "containsNuts": true},
+  "diet": {"vegetarian": false, "vegan": false, "glutenFree": false, "containsNuts": true},
   "spice": 1,
   "summary": "Cameroon's bitterleaf and ground peanut stew, rich with beef, shrimp and fried onions.",
   "story": "Ndolé is often described as Cameroon's national dish, and comes from the Douala and coastal Sawa people. It combines bitter leaves with a creamy ground peanut sauce, meat and fish or shrimp. It is cooked for celebrations and Sunday meals, and served with plantains, bobolo (cassava sticks) or rice.",

@@ -5,7 +5,7 @@
   "region": "West Africa",
   "course": "soup",
   "tags": ["comfort", "festive", "swallow", "spicy", "leafy greens"],
-  "diet": {"vegetarian": false, "vegan": false, "glutenFree": true, "containsNuts": false},
+  "diet": {"vegetarian": false, "vegan": false, "glutenFree": false, "containsNuts": false},
   "spice": 2,
   "summary": "A Yoruba spinach stew cooked in a thick pepper and palm oil base with iru, smoked fish and assorted meats.",
   "story": "Efo riro is a classic Yoruba vegetable stew, usually made with soft leafy greens such as efo tete or spinach. It is a staple at family meals and parties and is commonly served with pounded yam, amala or eba. The word riro refers to the stirring or rubbing of the leaves into the stew.",

@@ -13,7 +13,7 @@
   "diet": {
     "vegetarian": false,
     "vegan": false,
-    "glutenFree": true,
+    "glutenFree": false,
     "containsNuts": false
   },
   "spice": 2,

@@ -10,7 +10,7 @@ import { useFreshPlate } from '@/lib/store'
 import { cn } from '@/lib/utils'
 
 export default function ShoppingClient() {
-  const { listSources, customItems, ticked, toggleTick, clearTicked, clearList, removeFromList, addCustomItem, removeCustomItem } = useFreshPlate()
+  const { listSources, customItems, ticked, toggleTick, clearTicked, clearList, restoreList, removeFromList, addCustomItem, removeCustomItem } = useFreshPlate()
   const [ready, setReady] = useState(false)
   useEffect(() => setReady(true), [])
   const [name, setName] = useState('')
@@ -172,8 +172,9 @@ export default function ShoppingClient() {
             variant="ghost"
             className="mt-3 w-full text-destructive"
             onClick={() => {
+              const keep = { listSources, customItems, ticked }
               clearList()
-              toast('List cleared')
+              toast('List cleared', { duration: 10000, action: { label: 'Undo', onClick: () => restoreList(keep) } })
             }}
           >
             <Trash2 /> Clear everything

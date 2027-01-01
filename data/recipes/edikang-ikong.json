@@ -5,7 +5,7 @@
   "region": "West Africa",
   "course": "soup",
   "tags": ["festive", "leafy greens", "swallow", "protein-rich", "regional"],
-  "diet": {"vegetarian": false, "vegan": false, "glutenFree": true, "containsNuts": false},
+  "diet": {"vegetarian": false, "vegan": false, "glutenFree": false, "containsNuts": false},
   "spice": 2,
   "summary": "A generous vegetable soup of fluted pumpkin and waterleaf with palm oil, periwinkles, meats and dried fish.",
   "story": "Edikang ikong comes from the Efik and Ibibio people of south-eastern Nigeria and is well known for its large quantity of leaves. It is often served at weddings and special meals. It is usually eaten with a swallow such as fufu, garri or pounded yam.",

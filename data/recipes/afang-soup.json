@@ -5,7 +5,7 @@
   "region": "West Africa",
   "course": "soup",
   "tags": ["festive", "swallow", "leafy greens", "protein-rich", "comfort"],
-  "diet": {"vegetarian": false, "vegan": false, "glutenFree": true, "containsNuts": false},
+  "diet": {"vegetarian": false, "vegan": false, "glutenFree": false, "containsNuts": false},
   "spice": 2,
   "summary": "A lush green soup of ground afang leaves and waterleaf, simmered in palm oil with periwinkles, meat and dried fish.",
   "story": "Afang soup is a specialty of the Efik and Ibibio people of south-eastern Nigeria, made from the wild afang leaf. It is often served at celebrations and to guests, with swallows such as fufu, eba or pounded yam. It is usually packed with several kinds of meat and fish.",

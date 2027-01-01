@@ -5,7 +5,7 @@
   "region": "Central Africa",
   "course": "main",
   "tags": ["festive", "plantain", "party", "one-pan", "celebration"],
-  "diet": {"vegetarian": false, "vegan": false, "glutenFree": true, "containsNuts": false},
+  "diet": {"vegetarian": false, "vegan": false, "glutenFree": false, "containsNuts": false},
   "spice": 1,
   "summary": "Cameroonian chicken stewed with fried ripe plantain, carrots, peppers and green beans in a savoury tomato sauce.",
   "story": "Poulet DG, meaning the Director General's chicken, is a festive Cameroonian dish associated with special occasions, restaurants and gatherings, partly because chicken and plantain were once considered luxuries. The name is commonly explained as a dish fit for a company director. It is served with extra plantain or rice.",

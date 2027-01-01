@@ -6,13 +6,12 @@
     "party",
     "Igbo",
     "spicy",
-    "celebration",
-    "gluten-free"
+    "celebration"
   ],
   "diet": {
     "vegetarian": false,
     "vegan": false,
-    "glutenFree": true,
+    "glutenFree": false,
     "containsNuts": false
   },
   "spice": 2,

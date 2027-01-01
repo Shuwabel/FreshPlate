@@ -5,13 +5,12 @@
     "party",
     "spicy",
     "fried",
-    "plantain",
-    "gluten-free"
+    "plantain"
   ],
   "diet": {
     "vegetarian": false,
     "vegan": false,
-    "glutenFree": true,
+    "glutenFree": false,
     "containsNuts": false
   },
   "spice": 2,

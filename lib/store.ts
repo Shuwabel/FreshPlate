@@ -18,6 +18,8 @@ export interface CustomItem {
   amount: string
 }
 
+export type ShoppingList = Pick<FreshPlateState, 'listSources' | 'customItems' | 'ticked'>
+
 interface FreshPlateState {
   favourites: string[]
   recent: string[]
@@ -43,6 +45,8 @@ interface FreshPlateState {
   toggleTick: (key: string) => void
   clearTicked: () => void
   clearList: () => void
+  /** Puts a cleared list back, keeping anything added since. */
+  restoreList: (list: ShoppingList) => void
 }
 
 const uid = () => (globalThis.crypto?.randomUUID?.() ?? `id-${Date.now()}-${Math.random().toString(36).slice(2)}`)
@@ -92,6 +96,12 @@ export const useFreshPlate = create<FreshPlateState>()(
       toggleTick: (key) => set((s) => ({ ticked: { ...s.ticked, [key]: !s.ticked[key] } })),
       clearTicked: () => set({ ticked: {} }),
       clearList: () => set({ listSources: [], customItems: [], ticked: {} }),
+      restoreList: (list) =>
+        set((s) => ({
+          listSources: [...s.listSources, ...list.listSources.filter((x) => !s.listSources.some((y) => y.slug === x.slug))],
+          customItems: [...list.customItems, ...s.customItems],
+          ticked: { ...list.ticked, ...s.ticked },
+        })),
     }),
     { name: 'freshplate:v2', version: 2 },
   ),

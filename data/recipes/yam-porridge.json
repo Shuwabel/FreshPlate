@@ -6,13 +6,12 @@
     "comfort",
     "one-pot",
     "weeknight",
-    "palm oil",
-    "gluten-free"
+    "palm oil"
   ],
   "diet": {
     "vegetarian": false,
     "vegan": false,
-    "glutenFree": true,
+    "glutenFree": false,
     "containsNuts": false
   },
   "spice": 2,

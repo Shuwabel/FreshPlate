@@ -6,7 +6,7 @@
   "region": "West Africa",
   "course": "soup",
   "tags": ["comfort", "swallow", "draw soup", "weeknight", "seafood"],
-  "diet": {"vegetarian": false, "vegan": false, "glutenFree": true, "containsNuts": false},
+  "diet": {"vegetarian": false, "vegan": false, "glutenFree": false, "containsNuts": false},
   "spice": 2,
   "summary": "A quick, lightly slimy soup of chopped okra, palm oil, crayfish and fish or meat that begs for a swallow.",
   "story": "Okra soup is an everyday dish in many Nigerian homes and is made in several regional styles, from thick and slimy to a more brothy version. It is eaten with swallows such as eba, amala or fufu. It cooks quickly, so it is a popular weeknight choice.",

@@ -16,9 +16,39 @@ export default function CookMode({ recipe, servings }: { recipe: Recipe; serving
   const [awake, setAwake] = useState<'on' | 'off' | 'unsupported'>('off')
   const last = recipe.steps.length - 1
   const factor = servings / recipe.servings
-  const step = recipe.steps[i]
+  // The step lives in the address (#step-3), so a reload or the phone's Back button stays in cook mode.
+  // last + 1 is the finished screen. A hash, unlike a query, never sends the page back to the server.
+  const clamp = useCallback((n: number) => Math.min(last + 1, Math.max(0, n)), [last])
+  const stepInAddress = useCallback(() => clamp(Number(window.location.hash.match(/^#step-(\d+)$/)?.[1] ?? 1) - 1), [clamp])
 
-  const go = useCallback((n: number) => setI((cur) => Math.min(last + 1, Math.max(0, cur + n))), [last])
+  useEffect(() => {
+    const read = () => setI(stepInAddress())
+    read()
+    window.addEventListener('popstate', read)
+    window.addEventListener('hashchange', read)
+    return () => {
+      window.removeEventListener('popstate', read)
+      window.removeEventListener('hashchange', read)
+    }
+  }, [stepInAddress])
+
+  const show = useCallback((n: number) => {
+    const from = stepInAddress()
+    const to = clamp(n)
+    if (to === from) return
+    // Going back retraces history when this entry was reached from that step, so both Back buttons agree.
+    if (to < from && window.history.state?.cookFrom === to) {
+      window.history.back()
+      return
+    }
+    const hash = `#step-${to + 1}`
+    if (to > from || from === last + 1) window.history.pushState({ cookFrom: from }, '', hash)
+    else window.history.replaceState(null, '', hash)
+    setI(to)
+  }, [clamp, last, stepInAddress])
+
+  const go = useCallback((n: number) => show(stepInAddress() + n), [show, stepInAddress])
+  const step = recipe.steps[i]
 
   // Keep the screen on. The lock is released when the tab is hidden, so ask again when it returns.
   useEffect(() => {
@@ -49,6 +79,7 @@ export default function CookMode({ recipe, servings }: { recipe: Recipe; serving
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return
       if (e.key === 'ArrowRight') go(1)
       if (e.key === 'ArrowLeft') go(-1)
     }
@@ -115,7 +146,7 @@ export default function CookMode({ recipe, servings }: { recipe: Recipe; serving
               <Button asChild size="lg" className="bg-gold text-night hover:bg-gold-deep">
                 <Link href={`/recipe/${recipe.slug}`}>Back to the recipe</Link>
               </Button>
-              <Button size="lg" variant="outline" className="border-white/30 bg-transparent text-chalk hover:bg-white/10 hover:text-chalk" onClick={() => setI(0)}>
+              <Button size="lg" variant="outline" className="border-white/30 bg-transparent text-chalk hover:bg-white/10 hover:text-chalk" onClick={() => show(0)}>
                 Start again
               </Button>
             </div>
@@ -127,12 +158,15 @@ export default function CookMode({ recipe, servings }: { recipe: Recipe; serving
             </p>
             <h1 className="display mt-2 text-4xl text-chalk md:text-6xl">{step.title}</h1>
             <p className="mt-5 text-2xl leading-snug md:text-3xl">{step.text}</p>
-            {step.minutes ? (
-              <div className="mt-6">
-                <RecipeTimer key={i} minutes={step.minutes} label={`${step.title} timer`} large />
-              </div>
-            ) : null}
           </div>
+        )}
+        {/* Every timer stays mounted, so one that is running keeps its time while another step is shown. */}
+        {recipe.steps.map((s, n) =>
+          s.minutes ? (
+            <div key={n} hidden={n !== i} className="mt-6">
+              <RecipeTimer minutes={s.minutes} label={`${s.title} timer`} large />
+            </div>
+          ) : null,
         )}
       </div>
 

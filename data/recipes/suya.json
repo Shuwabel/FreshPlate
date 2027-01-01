@@ -5,13 +5,12 @@
     "grilled",
     "spicy",
     "street food",
-    "party",
-    "gluten-free"
+    "party"
   ],
   "diet": {
     "vegetarian": false,
     "vegan": false,
-    "glutenFree": true,
+    "glutenFree": false,
     "containsNuts": true
   },
   "spice": 3,

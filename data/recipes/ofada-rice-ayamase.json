@@ -6,13 +6,12 @@
     "spicy",
     "festive",
     "Yoruba",
-    "stew",
-    "gluten-free"
+    "stew"
   ],
   "diet": {
     "vegetarian": false,
     "vegan": false,
-    "glutenFree": true,
+    "glutenFree": false,
     "containsNuts": false
   },
   "spice": 3,

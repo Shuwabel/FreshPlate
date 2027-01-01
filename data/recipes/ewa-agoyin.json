@@ -5,13 +5,12 @@
     "street food",
     "comfort",
     "spicy",
-    "Lagos",
-    "vegan"
+    "Lagos"
   ],
   "diet": {
     "vegetarian": false,
     "vegan": false,
-    "glutenFree": true,
+    "glutenFree": false,
     "containsNuts": false
   },
   "spice": 3,

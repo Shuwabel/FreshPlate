@@ -5,7 +5,7 @@
   "region": "West Africa",
   "course": "main",
   "tags": ["party", "festive", "one-pot", "spicy", "crowd-pleaser"],
-  "diet": {"vegetarian": true, "vegan": true, "glutenFree": true, "containsNuts": false},
+  "diet": {"vegetarian": false, "vegan": false, "glutenFree": false, "containsNuts": false},
   "spice": 2,
   "summary": "Long-grain rice steamed in a deep red, slow-fried pepper base until each grain is smoky, savoury and gently spicy.",
   "story": "Jollof is the rice dish of Nigerian celebrations, served at weddings, naming ceremonies and birthdays, usually with fried plantain and chicken or beef. The friendly argument over whose version is best is part of the fun across West Africa. The slightly smoky bottom layer, from rice left to catch lightly on the pot, is something many people look forward to.",

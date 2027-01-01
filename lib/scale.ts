@@ -46,18 +46,26 @@ export interface ParsedAmount {
   qty: number
   unit: string
   paren: { qty: number; unit: string } | null
+  /** The upper figure of a range such as "1 to 3". */
+  max?: number
 }
+
+const ONE = String.raw`\d+\s+\d+\/\d+|\d+\/\d+|\d*\.\d+|\d+\s?[¼½¾⅓⅔⅛]|[¼½¾⅓⅔⅛]|\d+`
+/** A number, an optional second number that makes it a range, then the unit. */
+const AMOUNT = new RegExp(String.raw`^(${ONE})(?:\s*(?:to\b|-|–)\s*(${ONE}))?\s*([a-zA-Z]*)`)
 
 /** Reads "2 cups (400 g)" into numbers so shopping lists can add them up. */
 export function parseAmount(amount: string): ParsedAmount | null {
-  const m = amount.trim().match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d*\.\d+|\d+\s?[¼½¾⅓⅔⅛]|[¼½¾⅓⅔⅛]|\d+)\s*([a-zA-Z]*)/)
+  const m = amount.trim().match(AMOUNT)
   if (!m) return null
-  const qty = parseNumber(m[1])
+  const [, first, upper, unit] = m
+  const qty = parseNumber(first)
   if (!Number.isFinite(qty)) return null
   const paren = amount.match(/\((\d+(?:\.\d+)?)\s*([a-zA-Z]+)\)/)
   return {
     qty,
-    unit: m[2].toLowerCase().replace(/s$/, ''),
+    unit: unit.toLowerCase().replace(/s$/, ''),
     paren: paren ? { qty: Number(paren[1]), unit: paren[2].toLowerCase() } : null,
+    ...(upper ? { max: parseNumber(upper) } : {}),
   }
 }

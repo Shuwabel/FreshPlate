@@ -6,7 +6,7 @@
   "region": "West Africa",
   "course": "snack",
   "tags": ["northern", "spicy", "snack", "dried meat", "make-ahead"],
-  "diet": {"vegetarian": false, "vegan": false, "glutenFree": true, "containsNuts": true},
+  "diet": {"vegetarian": false, "vegan": false, "glutenFree": false, "containsNuts": true},
   "spice": 3,
   "summary": "Paper-thin sun-dried or oven-dried beef coated in a fiery peanut and spice paste, then grilled until chewy.",
   "story": "Kilishi is a Hausa dried-meat snack from northern Nigeria, often described as a spicier cousin of jerky. It is sold in markets and given as a gift, and is eaten on its own as a snack.",

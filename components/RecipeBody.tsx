@@ -1,18 +1,18 @@
 'use client'
 
-import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import { Check, Minus, Plus, ShoppingBasket, Timer } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import RecipeTimer from '@/components/RecipeTimer'
+import { CookLink, useServings } from '@/components/Servings'
 import { scaleAmount } from '@/lib/scale'
 import { useFreshPlate } from '@/lib/store'
 import type { Recipe } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 export default function RecipeBody({ recipe }: { recipe: Recipe }) {
-  const [servings, setServings] = useState(recipe.servings)
+  const [servings, setServings] = useServings()
   const [ticked, setTicked] = useState<Record<string, boolean>>({})
   const [doneSteps, setDoneSteps] = useState<Record<number, boolean>>({})
   const addToList = useFreshPlate((s) => s.addToList)
@@ -109,7 +109,7 @@ export default function RecipeBody({ recipe }: { recipe: Recipe }) {
         <div className="flex items-end justify-between gap-3">
           <h2 id="method-h" className="display text-3xl">Method</h2>
           <Button asChild className="no-print bg-crimson text-primary-foreground hover:bg-crimson-deep">
-            <Link href={`/recipe/${recipe.slug}/cook?servings=${servings}`}>Cook mode</Link>
+            <CookLink slug={recipe.slug}>Cook mode</CookLink>
           </Button>
         </div>
         <ol className="mt-4 space-y-4">

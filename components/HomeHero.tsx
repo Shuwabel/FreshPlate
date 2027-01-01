@@ -26,7 +26,7 @@ export default function HomeHero({ tabs }: { tabs: HeroTab[] }) {
     <section className="night-ground relative overflow-hidden" aria-labelledby="hero-h">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 pb-8 pt-8 md:grid-cols-[1fr_1.05fr] md:items-center md:gap-10 md:pb-12 md:pt-12">
         <div>
-          <p className="billing text-gold">Nigerian kitchen · West Africa · Now cooking</p>
+          <p className="billing text-gold">{lead.country === 'Nigeria' ? 'Nigerian kitchen' : lead.country} · {lead.region} · Now cooking</p>
           <h1 id="hero-h" className="sr-only">FreshPlate: African recipes you can actually cook</h1>
           <p key={lead.slug} className="poster-title mt-4 text-5xl md:text-7xl" aria-live="polite">
             {lead.name}

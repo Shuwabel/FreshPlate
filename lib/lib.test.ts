@@ -29,6 +29,10 @@ describe('scaleAmount', () => {
 })
 
 describe('parseAmount', () => {
+  it('reads a range as two figures', () => {
+    expect(parseAmount('1 to 3')).toEqual({ qty: 1, max: 3, unit: '', paren: null })
+    expect(parseAmount('4 to 5 tbsp')).toEqual({ qty: 4, max: 5, unit: 'tbsp', paren: null })
+  })
   it('reads quantity, unit and bracketed metric', () => {
     expect(parseAmount('2 cups (400 g) rice')).toEqual({ qty: 2, unit: 'cup', paren: { qty: 400, unit: 'g' } })
     expect(parseAmount('to taste')).toBeNull()
@@ -61,7 +65,25 @@ describe('buildShoppingList', () => {
   })
 })
 
+describe('ranges on the shopping list', () => {
+  const peppers = (amount: string): IngredientGroup[] => [{ group: null, items: [{ name: 'Scotch bonnet peppers', amount }] }]
+  it('keeps the range and adds both ends', () => {
+    const one = buildShoppingList([{ recipe: { name: 'A', servings: 4, ingredients: peppers('1 to 3') }, servings: 4 }])
+    expect(one[0].amount).toBe('1 to 3')
+    const two = buildShoppingList([
+      { recipe: { name: 'A', servings: 4, ingredients: peppers('1 to 3') }, servings: 4 },
+      { recipe: { name: 'B', servings: 4, ingredients: peppers('2') }, servings: 8 },
+    ])
+    expect(two[0].amount).toBe('5 to 7')
+  })
+})
+
 describe('aisleFor', () => {
+  it('keeps dried, ground and tinned things out of fresh produce', () => {
+    for (const name of ['Bay leaves', 'Thyme, dried', 'Black pepper', 'Ground ginger']) expect(aisleFor(name)).toBe('Spices and seasoning')
+    expect(aisleFor('Tomato paste')).toBe('Everything else')
+    expect(aisleFor('Fresh thyme')).toBe('Fresh produce')
+  })
   it('sorts African pantry items correctly', () => {
     expect(aisleFor('Ground egusi (melon seeds)')).toBe('African pantry')
     expect(aisleFor('Chicken thighs')).toBe('Meat, fish and eggs')

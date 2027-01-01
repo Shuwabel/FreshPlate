@@ -191,7 +191,7 @@ export default function PlannerClient({ recipes }: { recipes: RecipeSummary[] })
             </div>
           </div>
 
-          <ol className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <ol className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {plan.days.map((day, di) => (
               <li key={di} className="border border-border bg-card">
                 <h3 className="display border-b border-border bg-night px-3 py-2 text-lg text-gold">{DAY_LABELS[di]}</h3>
@@ -210,7 +210,7 @@ export default function PlannerClient({ recipes }: { recipes: RecipeSummary[] })
                         <div className="min-w-0 flex-1">
                           <p className="billing text-muted-foreground">{slot}</p>
                           {r ? (
-                            <Link href={`/recipe/${r.slug}`} className="block truncate font-bold hover:underline">{r.name}</Link>
+                            <Link href={`/recipe/${r.slug}`} className="block break-words font-bold leading-snug hover:underline">{r.name}</Link>
                           ) : (
                             <p className="text-muted-foreground">Nothing planned</p>
                           )}

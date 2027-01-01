@@ -6,7 +6,7 @@
   "region": "West Africa",
   "course": "soup",
   "tags": ["comfort", "festive", "protein-rich", "swallow", "spicy"],
-  "diet": {"vegetarian": false, "vegan": false, "glutenFree": true, "containsNuts": false},
+  "diet": {"vegetarian": false, "vegan": false, "glutenFree": false, "containsNuts": false},
   "spice": 2,
   "summary": "A rich, nutty soup of ground melon seeds simmered in palm oil with leaves, crayfish and assorted meats.",
   "story": "Egusi, made from the ground seeds of a type of melon, is one of the most widely cooked soups in Nigeria, found in many regions with small variations. It is typically eaten with a swallow such as pounded yam or eba at family meals and gatherings. Some cooks like it in loose curds, others smooth and thick.",
