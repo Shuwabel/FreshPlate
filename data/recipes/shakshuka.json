@@ -6,7 +6,7 @@
   "region": "North Africa",
   "course": "breakfast",
   "tags": ["one-pot", "eggs", "weeknight", "brunch", "spicy"],
-  "diet": {"vegetarian": true, "vegan": false, "glutenFree": true, "containsNuts": false},
+  "diet": {"vegetarian": true, "vegan": false, "glutenFree": false, "containsNuts": false},
   "spice": 2,
   "summary": "Eggs gently poached in a smoky, spiced tomato and pepper sauce, scooped up with crusty bread.",
   "story": "Shakshuka is a staple across North Africa, particularly in Tunisia, Libya and Algeria, and is eaten from breakfast to light dinner. The name is often explained as meaning something like a mixture. It is traditionally cooked and served in the same pan, with bread for scooping.",

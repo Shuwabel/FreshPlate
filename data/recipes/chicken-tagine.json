@@ -6,7 +6,7 @@
   "region": "North Africa",
   "course": "main",
   "tags": ["one-pot", "slow-cooked", "festive", "fragrant", "family"],
-  "diet": {"vegetarian": false, "vegan": false, "glutenFree": true, "containsNuts": false},
+  "diet": {"vegetarian": false, "vegan": false, "glutenFree": false, "containsNuts": false},
   "spice": 1,
   "summary": "Chicken braised with saffron, ginger, onion, preserved lemon and green olives into a silky, tangy golden sauce.",
   "story": "Chicken with preserved lemon and olives is among the best-known Moroccan tagines, named for the conical clay pot it is cooked in. It is a typical family lunch and also appears at gatherings, with bread to mop up the sauce. The braise relies on a lot of onion and gentle heat.",

@@ -6,7 +6,7 @@
   "region": "West Africa",
   "course": "main",
   "tags": ["peanut", "stew", "comfort", "one-pot", "hearty"],
-  "diet": {"vegetarian": false, "vegan": false, "glutenFree": true, "containsNuts": true},
+  "diet": {"vegetarian": false, "vegan": false, "glutenFree": false, "containsNuts": true},
   "spice": 2,
   "summary": "Tender beef or chicken simmered in a rich peanut and tomato sauce with sweet potato, served over rice.",
   "story": "Groundnut stew is cooked across West Africa under many names, including maafe in Mali and Senegal and domoda in the Gambia. It is an everyday family dish and a favourite for sharing, usually eaten with rice.",
