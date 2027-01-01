@@ -49,3 +49,7 @@ Import the repository on Vercel. No environment variables are needed.
 ## Credits
 
 Photo and video credits are on each recipe page and at `/credits`. Calorie figures are rough estimates.
+
+## Licence
+
+[MIT](LICENSE) for the code. Photos and videos keep the licences listed at `/credits`.
